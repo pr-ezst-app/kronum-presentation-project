@@ -99,3 +99,844 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* ===== KRONUM APP ===== */
+:root {
+  --k-black: #0a0a0a;
+  --k-dark: #111111;
+  --k-card: #161616;
+  --k-border: #2a2a2a;
+  --k-orange: #ff5c00;
+  --k-orange-glow: rgba(255, 92, 0, 0.3);
+  --k-white: #ffffff;
+  --k-grey: #888888;
+  --k-light: #cccccc;
+  --k-font-display: "Bebas Neue", sans-serif;
+  --k-font-body: "Oswald", sans-serif;
+  --k-font-text: "Inter", sans-serif;
+}
+
+.kronum-app {
+  background: var(--k-black);
+  color: var(--k-white);
+  font-family: var(--k-font-text);
+  overflow-x: hidden;
+}
+
+/* NAV */
+.kronum-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  height: 64px;
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--k-border);
+}
+.kronum-nav-logo {
+  font-family: var(--k-font-display);
+  font-size: 28px;
+  letter-spacing: 0.1em;
+  color: var(--k-orange);
+}
+.kronum-nav-links {
+  display: flex;
+  gap: 8px;
+}
+.kronum-nav-link {
+  font-family: var(--k-font-body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--k-grey);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px 14px;
+  border-radius: 4px;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+.kronum-nav-link:hover {
+  color: var(--k-white);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* HERO */
+.kronum-hero {
+  position: relative;
+  height: 100vh;
+  min-height: 700px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.kronum-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  animation: heroZoom 20s ease-in-out infinite alternate;
+}
+@keyframes heroZoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+.kronum-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 10, 10, 0.3) 0%,
+    rgba(10, 10, 10, 0.65) 60%,
+    rgba(10, 10, 10, 1) 100%
+  );
+}
+.kronum-hero-content {
+  position: relative;
+  text-align: center;
+  padding: 0 24px;
+  animation: fadeUp 1s ease both;
+}
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.kronum-tag {
+  display: inline-block;
+  font-family: var(--k-font-body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  color: var(--k-orange);
+  margin-bottom: 20px;
+}
+.kronum-hero-title {
+  font-family: var(--k-font-display);
+  font-size: clamp(96px, 16vw, 180px);
+  line-height: 0.9;
+  letter-spacing: 0.05em;
+  color: var(--k-white);
+  text-shadow: 0 0 80px var(--k-orange-glow);
+  margin-bottom: 24px;
+}
+.kronum-hero-sub {
+  font-family: var(--k-font-text);
+  font-size: clamp(16px, 2vw, 20px);
+  font-weight: 300;
+  color: var(--k-light);
+  max-width: 580px;
+  margin: 0 auto 48px;
+  line-height: 1.6;
+}
+.kronum-hero-stats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  flex-wrap: wrap;
+}
+.kronum-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 32px;
+}
+.kronum-stat-num {
+  font-family: var(--k-font-display);
+  font-size: 42px;
+  color: var(--k-orange);
+  line-height: 1;
+}
+.kronum-stat-label {
+  font-family: var(--k-font-text);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--k-grey);
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+.kronum-stat-divider {
+  width: 1px;
+  height: 40px;
+  background: var(--k-border);
+}
+.kronum-scroll-btn {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: none;
+  border: 1px solid var(--k-border);
+  color: var(--k-grey);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+  animation: bounce 2s ease-in-out infinite;
+}
+.kronum-scroll-btn:hover {
+  border-color: var(--k-orange);
+  color: var(--k-orange);
+}
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(6px);
+  }
+}
+
+/* SECTION COMMONS */
+.kronum-section-tag {
+  font-family: var(--k-font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--k-orange);
+  margin-bottom: 16px;
+}
+.kronum-section-tag.light {
+  color: var(--k-orange);
+}
+.kronum-section-title {
+  font-family: var(--k-font-display);
+  font-size: clamp(42px, 6vw, 72px);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--k-white);
+  margin-bottom: 48px;
+}
+.kronum-section-title.light {
+  color: var(--k-white);
+}
+
+/* ORIGINS */
+.kronum-origins {
+  padding: 100px 48px;
+  background: var(--k-dark);
+}
+.kronum-origins-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.kronum-origins-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+.kronum-origins-text p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--k-light);
+  margin-bottom: 20px;
+}
+.kronum-origins-text strong {
+  color: var(--k-white);
+}
+.kronum-origins-text em {
+  color: var(--k-orange);
+  font-style: normal;
+}
+.kronum-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-left: 2px solid var(--k-border);
+  padding-left: 32px;
+}
+.kronum-timeline-item {
+  position: relative;
+  padding-bottom: 32px;
+}
+.kronum-timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -39px;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--k-orange);
+  box-shadow: 0 0 12px var(--k-orange-glow);
+}
+.kronum-timeline-year {
+  font-family: var(--k-font-display);
+  font-size: 32px;
+  color: var(--k-orange);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.kronum-timeline-desc {
+  font-size: 14px;
+  color: var(--k-grey);
+  line-height: 1.6;
+}
+
+/* RULES */
+.kronum-rules {
+  position: relative;
+  padding: 100px 48px;
+  overflow: hidden;
+}
+.kronum-rules-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.12;
+}
+.kronum-rules-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--k-black);
+  opacity: 0.7;
+}
+.kronum-rules-inner {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.kronum-rules-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.kronum-rule-card {
+  background: var(--k-card);
+  border: 1px solid var(--k-border);
+  border-radius: 12px;
+  padding: 32px 28px;
+  transition:
+    border-color 0.2s,
+    transform 0.2s;
+}
+.kronum-rule-card:hover {
+  border-color: var(--k-orange);
+  transform: translateY(-4px);
+}
+.kronum-rule-icon {
+  color: var(--k-orange);
+  margin-bottom: 16px;
+}
+.kronum-rule-title {
+  font-family: var(--k-font-body);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--k-white);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+.kronum-rule-desc {
+  font-size: 14px;
+  color: var(--k-grey);
+  line-height: 1.7;
+}
+
+/* TERRAIN */
+.kronum-terrain {
+  padding: 100px 48px;
+  background: var(--k-dark);
+}
+.kronum-terrain-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.kronum-terrain-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+.kronum-field-diagram {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+.kronum-field-outer {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: rgba(255, 92, 0, 0.08);
+  border: 3px solid rgba(255, 92, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.kronum-field-zone {
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.z3 {
+  width: 220px;
+  height: 220px;
+  background: rgba(255, 92, 0, 0.1);
+  border: 2px dashed rgba(255, 200, 0, 0.5);
+}
+.z2 {
+  width: 150px;
+  height: 150px;
+  background: rgba(0, 200, 100, 0.1);
+  border: 2px dashed rgba(0, 200, 100, 0.5);
+}
+.z1 {
+  width: 80px;
+  height: 80px;
+  background: rgba(0, 150, 255, 0.2);
+  border: 2px solid rgba(0, 150, 255, 0.6);
+}
+.kronum-field-center {
+  font-size: 28px;
+}
+.kronum-goal {
+  position: absolute;
+  font-size: 20px;
+  line-height: 1;
+}
+.gtop {
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.gbottom {
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(180deg);
+}
+.gleft {
+  left: -12px;
+  top: 50%;
+  transform: translateY(-50%) rotate(90deg);
+}
+.gright {
+  right: -12px;
+  top: 50%;
+  transform: translateY(-50%) rotate(-90deg);
+}
+.kronum-field-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.kronum-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--k-light);
+}
+.kronum-legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.dot-red {
+  background: rgba(255, 92, 0, 0.8);
+}
+.dot-yellow {
+  background: rgba(255, 200, 0, 0.8);
+}
+.dot-green {
+  background: rgba(0, 200, 100, 0.8);
+}
+.dot-blue {
+  background: rgba(0, 150, 255, 0.8);
+}
+
+.kronum-terrain-specs {
+}
+.kronum-specs-title {
+  font-family: var(--k-font-body);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--k-white);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.kronum-spec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--k-border);
+  gap: 16px;
+}
+.kronum-spec-label {
+  font-size: 13px;
+  color: var(--k-grey);
+}
+.kronum-spec-value {
+  font-family: var(--k-font-body);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--k-white);
+  text-align: right;
+}
+
+/* PLAYERS */
+.kronum-players {
+  padding: 100px 48px;
+  background: var(--k-black);
+}
+.kronum-players-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.kronum-players-sub {
+  font-size: 16px;
+  color: var(--k-grey);
+  margin-top: -32px;
+  margin-bottom: 48px;
+  max-width: 600px;
+}
+.kronum-positions-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 32px;
+}
+.kronum-position-card {
+  background: var(--k-card);
+  border: 1px solid var(--k-border);
+  border-radius: 12px;
+  padding: 32px 24px;
+  text-align: center;
+  transition:
+    border-color 0.2s,
+    transform 0.2s;
+}
+.kronum-position-card:hover {
+  border-color: var(--k-orange);
+  transform: translateY(-4px);
+}
+.kronum-position-emoji {
+  font-size: 40px;
+  margin-bottom: 8px;
+}
+.kronum-position-num {
+  font-family: var(--k-font-display);
+  font-size: 24px;
+  color: var(--k-orange);
+  margin-bottom: 8px;
+}
+.kronum-position-name {
+  font-family: var(--k-font-body);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--k-white);
+  margin-bottom: 10px;
+}
+.kronum-position-desc {
+  font-size: 13px;
+  color: var(--k-grey);
+  line-height: 1.7;
+}
+.kronum-team-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 20px;
+  background: rgba(255, 92, 0, 0.06);
+  border: 1px solid rgba(255, 92, 0, 0.2);
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--k-light);
+}
+.kronum-team-note svg {
+  color: var(--k-orange);
+  flex-shrink: 0;
+}
+
+/* TOURNAMENTS */
+.kronum-tournaments {
+  padding: 100px 48px;
+  background: var(--k-dark);
+}
+.kronum-tournaments-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.kronum-tournaments-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.kronum-tournament-card {
+  background: var(--k-card);
+  border: 1px solid var(--k-border);
+  border-radius: 12px;
+  padding: 32px;
+  transition: border-color 0.2s;
+}
+.kronum-tournament-card.highlight {
+  background: rgba(255, 92, 0, 0.06);
+  border-color: var(--k-orange);
+}
+.kronum-tournament-card:hover {
+  border-color: var(--k-orange);
+}
+.kronum-tournament-rank {
+  font-family: var(--k-font-display);
+  font-size: 48px;
+  color: var(--k-border);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.kronum-tournament-card.highlight .kronum-tournament-rank {
+  color: rgba(255, 92, 0, 0.3);
+}
+.kronum-tournament-name {
+  font-family: var(--k-font-body);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--k-white);
+  margin-bottom: 20px;
+}
+.kronum-tournament-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.kronum-tournament-detail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--k-grey);
+}
+.kronum-tournament-detail svg {
+  color: var(--k-grey);
+}
+.kronum-prize {
+  color: var(--k-orange) !important;
+  font-weight: 600;
+}
+.kronum-prize svg {
+  color: var(--k-orange) !important;
+}
+
+/* STAR */
+.kronum-star {
+  position: relative;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.kronum-star-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center top;
+}
+.kronum-star-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 10, 10, 0.97) 40%,
+    rgba(10, 10, 10, 0.5) 80%,
+    rgba(10, 10, 10, 0.1) 100%
+  );
+}
+.kronum-star-inner {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 48px;
+}
+.kronum-star-content {
+  max-width: 560px;
+}
+.kronum-star-name {
+  font-family: var(--k-font-display);
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1;
+  color: var(--k-white);
+  margin-bottom: 8px;
+}
+.kronum-star-role {
+  font-family: var(--k-font-body);
+  font-size: 14px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--k-orange);
+  margin-bottom: 24px;
+}
+.kronum-star-bio {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--k-light);
+  margin-bottom: 36px;
+}
+.kronum-star-stats {
+  display: flex;
+  gap: 32px;
+  margin-bottom: 36px;
+}
+.kronum-star-stat {
+  display: flex;
+  flex-direction: column;
+}
+.kronum-star-stat-num {
+  font-family: var(--k-font-display);
+  font-size: 40px;
+  color: var(--k-orange);
+  line-height: 1;
+}
+.kronum-star-stat-label {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--k-grey);
+  margin-top: 4px;
+}
+.kronum-quote {
+  border-left: 3px solid var(--k-orange);
+  padding-left: 20px;
+  font-style: italic;
+  font-size: 15px;
+  color: var(--k-light);
+  line-height: 1.8;
+}
+
+/* FOOTER */
+.kronum-footer {
+  background: var(--k-black);
+  border-top: 1px solid var(--k-border);
+  padding: 48px;
+  text-align: center;
+}
+.kronum-footer-logo {
+  font-family: var(--k-font-display);
+  font-size: 36px;
+  letter-spacing: 0.1em;
+  color: var(--k-orange);
+  margin-bottom: 8px;
+}
+.kronum-footer-sub {
+  font-size: 13px;
+  color: var(--k-grey);
+  margin-bottom: 24px;
+}
+.kronum-footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.kronum-footer-link {
+  font-family: var(--k-font-body);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--k-grey);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 12px;
+  transition: color 0.2s;
+}
+.kronum-footer-link:hover {
+  color: var(--k-white);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .kronum-nav {
+    padding: 0 20px;
+  }
+  .kronum-nav-links {
+    display: none;
+  }
+  .kronum-origins-grid,
+  .kronum-terrain-content {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .kronum-rules-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .kronum-positions-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .kronum-tournaments-grid {
+    grid-template-columns: 1fr;
+  }
+  .kronum-origins,
+  .kronum-rules,
+  .kronum-terrain,
+  .kronum-players,
+  .kronum-tournaments {
+    padding: 72px 24px;
+  }
+  .kronum-star-inner {
+    padding: 60px 24px;
+  }
+  .kronum-footer {
+    padding: 40px 24px;
+  }
+  .kronum-star-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(10, 10, 10, 0.92) 0%,
+      rgba(10, 10, 10, 0.7) 100%
+    );
+  }
+}
+@media (max-width: 600px) {
+  .kronum-rules-grid {
+    grid-template-columns: 1fr;
+  }
+  .kronum-positions-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .kronum-hero-stats {
+    gap: 16px;
+    flex-direction: column;
+  }
+  .kronum-stat-divider {
+    width: 40px;
+    height: 1px;
+  }
+}
